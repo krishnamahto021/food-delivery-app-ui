@@ -2,7 +2,7 @@ import FontAwesome from '@expo/vector-icons/FontAwesome'
 import { useRouter } from 'expo-router'
 import { useState } from 'react'
 import { ActivityIndicator, Pressable, StyleSheet, Text } from 'react-native'
-import { LOGOUT_REDIRECT, logout } from '@/lib/logout'
+import { logout } from '@/lib/logout'
 import { colors } from '@/theme/colors'
 
 type LogoutButtonProps = {
@@ -14,7 +14,6 @@ export function LogoutButton({
   variant = 'card',
   onLogout,
 }: LogoutButtonProps) {
-  const router = useRouter()
   const [loading, setLoading] = useState(false)
 
   const handleLogout = async () => {
@@ -23,7 +22,6 @@ export function LogoutButton({
     try {
       onLogout?.()
       await logout()
-      router.replace(LOGOUT_REDIRECT)
     } finally {
       setLoading(false)
     }

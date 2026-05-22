@@ -1,5 +1,5 @@
 import FontAwesome from '@expo/vector-icons/FontAwesome'
-import { Tabs } from 'expo-router'
+import { Tabs, usePathname } from 'expo-router'
 import { useEffect } from 'react'
 import { StyleSheet, Text, type ColorValue } from 'react-native'
 import Animated, {
@@ -8,7 +8,7 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { getDeliveredItemsCount } from '@/lib/orders'
+import { useCart } from '@/context/CartContext'
 import { colors } from '@/theme/colors'
 
 type TabIconName = 'home' | 'search' | 'list-alt' | 'user'
@@ -46,8 +46,11 @@ function TabBarIcon({
 
 export default function MainTabLayout() {
   const insets = useSafeAreaInsets()
+  const pathname = usePathname()
+  const { itemCount } = useCart()
   const tabBarPaddingBottom = Math.max(insets.bottom, 12)
-  const deliveredItems = getDeliveredItemsCount()
+  const hideTabBar =
+    pathname.includes('/restaurant/') || pathname.includes('/Orders/cart')
 
   return (
     <Tabs
@@ -57,11 +60,13 @@ export default function MainTabLayout() {
         tabBarInactiveTintColor: colors.foregroundMuted,
         tabBarShowLabel: true,
         tabBarLabelStyle: styles.tabLabel,
-        tabBarStyle: {
-          ...styles.tabBar,
-          paddingBottom: tabBarPaddingBottom,
-          height: TAB_BAR_CONTENT_HEIGHT + tabBarPaddingBottom,
-        },
+        tabBarStyle: hideTabBar
+          ? { display: 'none' }
+          : {
+              ...styles.tabBar,
+              paddingBottom: tabBarPaddingBottom,
+              height: TAB_BAR_CONTENT_HEIGHT + tabBarPaddingBottom,
+            },
         tabBarItemStyle: styles.tabItem,
         tabBarBadgeStyle: styles.badge,
         tabBarLabel: ({ focused, children, color }) => (
@@ -78,7 +83,7 @@ export default function MainTabLayout() {
       }}
     >
       <Tabs.Screen
-        name="index"
+        name="home"
         options={{
           title: 'Home',
           tabBarIcon: ({ color, focused }) => (
@@ -99,7 +104,7 @@ export default function MainTabLayout() {
         name="Orders"
         options={{
           title: 'Orders',
-          tabBarBadge: deliveredItems > 0 ? deliveredItems : undefined,
+          tabBarBadge: itemCount > 0 ? itemCount : undefined,
           tabBarIcon: ({ color, focused }) => (
             <TabBarIcon name="list-alt" color={color} focused={focused} />
           ),

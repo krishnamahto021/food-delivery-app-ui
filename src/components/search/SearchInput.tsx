@@ -1,5 +1,6 @@
 import FontAwesome from '@expo/vector-icons/FontAwesome'
 import { StyleSheet, TextInput, View } from 'react-native'
+import { SEARCH_PLACEHOLDER } from '@/constants'
 import { colors } from '@/theme/colors'
 
 type SearchInputProps = {
@@ -11,7 +12,7 @@ type SearchInputProps = {
 export function SearchInput({
   value,
   onChangeText,
-  placeholder = 'Search restaurants, cuisines, tags…',
+  placeholder = SEARCH_PLACEHOLDER,
 }: SearchInputProps) {
   return (
     <View style={styles.wrap}>

@@ -1,56 +1,125 @@
-# Welcome to your Expo app 👋
+# Chai Code — Food Delivery App UI
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native food delivery app built with **Expo** and **Expo Router** to practice stack, tab, and drawer navigation, auth gating, deep linking, and programmatic navigation.
 
-## Get started
+## Project overview
 
-1. Install dependencies
+**Chai Code** is a chai-focused delivery UI. Users onboard with phone verification (mock login), browse tapris on Home, open Restaurant Detail with **route params** (name + price), add items to a persisted cart, and check out. Profile opens a drawer with My Orders, Settings, Help, and Logout.
 
-   ```bash
-   npm install
-   ```
+## Tech stack
 
-2. Start the app
+- Expo SDK 56
+- React Native 0.85
+- Expo Router (file-based React Navigation)
+- `@react-navigation/drawer`
+- `@expo/vector-icons` (FontAwesome)
+- AsyncStorage (auth + cart persistence)
+- TypeScript
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## How to run locally
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Open in Expo Go, iOS Simulator, or Android Emulator.
 
-### Other setup steps
+## Navigation structure
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```mermaid
+flowchart TD
+  Root[Root Stack + Auth Gate]
+  Root --> Login[(Onboarding / Login Stack)]
+  Root --> Main[(Tabs Shell)]
+  Root --> DeepLink[restaurant/id deep link]
 
-## Learn more
+  Login --> Onboarding[Onboarding]
+  Login --> Phone[Phone Verification]
 
-To learn more about developing your project with Expo, look at the following resources:
+  Main --> UserStack[User Stack]
+  UserStack --> Tabs[Bottom Tabs]
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+  Tabs --> HomeStack[Home Stack nested in Home tab]
+  Tabs --> Search[Search]
+  Tabs --> Orders[Orders + cart badge]
+  Tabs --> ProfileDrawer[Profile Drawer]
 
-## Join the community
+  HomeStack --> HomeList[Home List]
+  HomeStack --> Restaurant[Restaurant Detail params]
+  HomeStack --> Cart[Cart]
 
-Join our community of developers creating universal apps.
+  ProfileDrawer --> Profile[Profile]
+  ProfileDrawer --> MyOrders[My Orders]
+  ProfileDrawer --> Settings[Settings]
+  ProfileDrawer --> Help[Help]
+  ProfileDrawer --> Logout[Logout reset]
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+
+### Navigator summary
+
+| Navigator | Screens | Notes |
+|-----------|---------|-------|
+| Root Stack | Login, Main, Deep link entry | Auth redirect + splash |
+| Login Stack | Onboarding → Phone verification | `reset` to main app after login |
+| Bottom Tabs | Home, Search, Orders, Profile | Tab bar hidden on Restaurant Detail & Cart |
+| Home Stack (nested) | Home → Restaurant Detail → Cart | Params: `id`, `name`, `price` |
+| Profile Drawer | My Orders, Settings, Help, Logout | Custom drawer with avatar + user name |
+
+## Programmatic navigation
+
+| Method | Where used |
+|--------|------------|
+| `navigate` | Home → Restaurant Detail, Restaurant → Cart, drawer items |
+| `goBack` | Phone verification back, Cart empty state |
+| `replace` | Auth redirects in root layout |
+| `reset` | `resetToMainApp()` / `resetToLogin()` via `router.dismissAll()` + `replace` |
+
+See `src/lib/navigation.ts` and `src/lib/logout.ts`.
+
+## Deep linking setup
+
+**Scheme:** `foodapp`
+
+**Example:** `foodapp://restaurant/123` opens **Chai Junction** in Restaurant Detail.
+
+Flow:
+
+1. Root route `app/restaurant/[id].tsx` receives the deep link
+2. Redirects into the Home nested stack with params
+3. Works best when already logged in
+
+**Test on Android emulator:**
+
+```bash
+adb shell am start -W -a android.intent.action.VIEW -d "foodapp://restaurant/123"
+```
+
+**Test on iOS simulator:**
+
+```bash
+xcrun simctl openurl booted "foodapp://restaurant/123"
+```
+
+Config: `scheme: "foodapp"` in `app.json`.
+
+## Auth flow
+
+- Unauthenticated → `(onboarding)` login stack
+- Phone OTP success → `resetToMainApp()`
+- Logout → clears storage + cart → `resetToLogin()`
+- State persisted in AsyncStorage (`user_verified`, `user_phone`)
+- App reload restores session and redirects correctly
+
+## Assumptions
+
+- OTP is mocked (auto-generated) for demo purposes
+- Cart is local mock state (AsyncStorage), not a real backend
+- Restaurant `123` maps to **Chai Junction** in mock data
+- Deep link demo assumes user is already logged in
+- Orders tab badge reflects **cart item count**, not order history
+
+
+

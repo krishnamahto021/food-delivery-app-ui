@@ -1,82 +1,116 @@
 [
   {
-    "id": "rest-2",
-    "slug": "slice-heaven",
-    "name": "Slice Heaven",
-    "cuisine": "Italian",
-    "categorySlug": "pizza",
-    "rating": 4.5,
-    "deliveryMinutes": 20,
-    "deliveryFee": 29,
-    "tags": ["pizza", "pasta", "cheese"],
-    "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400",
+    "id": "rest-1",
+    "routeId": "123",
+    "slug": "chai-junction",
+    "name": "Chai Junction",
+    "cuisine": "Tapri · Masala Chai",
+    "categorySlug": "chai",
+    "rating": 4.7,
+    "deliveryMinutes": 12,
+    "deliveryFee": 15,
+    "price": 25,
+    "specialty": "Cutting chai & adrak wali chai",
+    "tags": ["masala chai", "ginger", "cutting"],
+    "image": "",
     "deepLink": {
-      "path": "/restaurant/slice-heaven",
-      "url": "fooddeliveryappui://restaurant/slice-heaven"
+      "path": "/restaurant/123",
+      "url": "foodapp://restaurant/123"
+    }
+  },
+  {
+    "id": "rest-2",
+    "routeId": "124",
+    "slug": "kulhad-chai-co",
+    "name": "Kulhad Chai Co.",
+    "cuisine": "Kulhad · Street Chai",
+    "categorySlug": "chai",
+    "rating": 4.9,
+    "deliveryMinutes": 15,
+    "deliveryFee": 19,
+    "price": 35,
+    "specialty": "Smoky kulhad chai in earthen cups",
+    "tags": ["kulhad", "masala", "street chai"],
+    "image": "",
+    "deepLink": {
+      "path": "/restaurant/124",
+      "url": "foodapp://restaurant/124"
     }
   },
   {
     "id": "rest-3",
-    "slug": "burger-barn",
-    "name": "Burger Barn",
-    "cuisine": "American",
-    "categorySlug": "burger",
-    "rating": 4.3,
+    "routeId": "125",
+    "slug": "irani-cafe-house",
+    "name": "Irani Café House",
+    "cuisine": "Irani · Bun Maska",
+    "categorySlug": "breakfast",
+    "rating": 4.6,
     "deliveryMinutes": 18,
     "deliveryFee": 25,
-    "tags": ["burger", "fries", "shake"],
-    "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400",
+    "price": 49,
+    "specialty": "Irani chai with bun maska & keema pav",
+    "tags": ["irani chai", "bun maska", "keema pav"],
+    "image": "",
     "deepLink": {
-      "path": "/restaurant/burger-barn",
-      "url": "fooddeliveryappui://restaurant/burger-barn"
+      "path": "/restaurant/125",
+      "url": "foodapp://restaurant/125"
     }
   },
   {
     "id": "rest-4",
-    "slug": "tokyo-bowl",
-    "name": "Tokyo Bowl",
-    "cuisine": "Japanese",
-    "categorySlug": "asian",
-    "rating": 4.8,
-    "deliveryMinutes": 22,
-    "deliveryFee": 35,
-    "tags": ["sushi", "ramen", "bowl"],
-    "image": "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400",
+    "routeId": "126",
+    "slug": "swaad-snacks",
+    "name": "Swaad Snacks",
+    "cuisine": "Snacks · Chai Pairings",
+    "categorySlug": "snacks",
+    "rating": 4.5,
+    "deliveryMinutes": 16,
+    "deliveryFee": 20,
+    "price": 59,
+    "specialty": "Samosa, pakora & chai combos",
+    "tags": ["samosa", "pakora", "vada pav"],
+    "image": "",
     "deepLink": {
-      "path": "/restaurant/tokyo-bowl",
-      "url": "fooddeliveryappui://restaurant/tokyo-bowl"
+      "path": "/restaurant/126",
+      "url": "foodapp://restaurant/126"
     }
   },
   {
     "id": "rest-5",
-    "slug": "sweet-crumb",
-    "name": "Sweet Crumb",
-    "cuisine": "Bakery",
-    "categorySlug": "dessert",
-    "rating": 4.6,
-    "deliveryMinutes": 15,
-    "deliveryFee": 19,
-    "tags": ["cake", "pastry", "dessert"],
-    "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400",
+    "routeId": "127",
+    "slug": "mithai-chai",
+    "name": "Mithai & Chai",
+    "cuisine": "Sweets · Chai Adda",
+    "categorySlug": "sweets",
+    "rating": 4.8,
+    "deliveryMinutes": 14,
+    "deliveryFee": 22,
+    "price": 45,
+    "specialty": "Jalebi, gulab jamun & elaichi chai",
+    "tags": ["jalebi", "gulab jamun", "elaichi chai"],
+    "image": "",
     "deepLink": {
-      "path": "/restaurant/sweet-crumb",
-      "url": "fooddeliveryappui://restaurant/sweet-crumb"
+      "path": "/restaurant/127",
+      "url": "foodapp://restaurant/127"
     }
   },
   {
     "id": "rest-6",
-    "slug": "green-plate",
-    "name": "Green Plate",
-    "cuisine": "Healthy",
-    "categorySlug": "asian",
+    "routeId": "128",
+    "slug": "dhaba-express",
+    "name": "Dhaba Express",
+    "cuisine": "Dhaba · Paratha & Chai",
+    "categorySlug": "meals",
     "rating": 4.4,
-    "deliveryMinutes": 28,
+    "deliveryMinutes": 22,
     "deliveryFee": 29,
-    "tags": ["salad", "vegan", "bowl"],
-    "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400",
+    "price": 99,
+    "specialty": "Aloo paratha thali with kadak chai",
+    "tags": ["paratha", "thali", "kadak chai"],
+    "image": "",
     "deepLink": {
-      "path": "/restaurant/green-plate",
-      "url": "fooddeliveryappui://restaurant/green-plate"
+      "path": "/restaurant/128",
+      "url": "foodapp://restaurant/128"
     }
   }
 ]

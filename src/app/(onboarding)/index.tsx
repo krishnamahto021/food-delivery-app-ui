@@ -1,51 +1,53 @@
 import { useRouter } from 'expo-router'
 import { useEffect, useRef } from 'react'
 import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native'
-import Svg, { Path } from 'react-native-svg'
-import { colors } from '../../theme/colors'
+import { AppLogo } from '@/components/ui/AppLogo'
+import { SafeScreen } from '@/components/ui/SafeScreen'
+import { APP_DESCRIPTION, APP_NAME, APP_TAGLINE } from '@/constants'
+import { colors } from '@/theme/colors'
 
 const OnboardingScreen = () => {
   const router = useRouter()
-  const heroTranslateY = useRef(new Animated.Value(16)).current
+  const heroTranslateY = useRef(new Animated.Value(20)).current
   const heroOpacity = useRef(new Animated.Value(0)).current
-  const contentTranslateY = useRef(new Animated.Value(24)).current
+  const contentTranslateY = useRef(new Animated.Value(28)).current
   const contentOpacity = useRef(new Animated.Value(0)).current
-  const ctaScale = useRef(new Animated.Value(0.96)).current
-  const scooterOrbit = useRef(new Animated.Value(0)).current
+  const ctaScale = useRef(new Animated.Value(0.94)).current
   const arrowShift = useRef(new Animated.Value(0)).current
   const arrowFade = useRef(new Animated.Value(0.7)).current
+  const glowOpacity = useRef(new Animated.Value(0.3)).current
 
   useEffect(() => {
     Animated.parallel([
       Animated.timing(heroOpacity, {
         toValue: 1,
-        duration: 420,
+        duration: 520,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: true,
       }),
       Animated.timing(heroTranslateY, {
         toValue: 0,
-        duration: 420,
+        duration: 520,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: true,
       }),
       Animated.timing(contentOpacity, {
         toValue: 1,
-        duration: 520,
-        delay: 80,
+        duration: 560,
+        delay: 120,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: true,
       }),
       Animated.timing(contentTranslateY, {
         toValue: 0,
-        duration: 520,
-        delay: 80,
+        duration: 560,
+        delay: 120,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: true,
       }),
       Animated.spring(ctaScale, {
         toValue: 1,
-        delay: 180,
+        delay: 220,
         friction: 7,
         tension: 90,
         useNativeDriver: true,
@@ -53,12 +55,20 @@ const OnboardingScreen = () => {
     ]).start()
 
     Animated.loop(
-      Animated.timing(scooterOrbit, {
-        toValue: 1,
-        duration: 3000,
-        easing: Easing.linear,
-        useNativeDriver: true,
-      }),
+      Animated.sequence([
+        Animated.timing(glowOpacity, {
+          toValue: 0.55,
+          duration: 1800,
+          easing: Easing.inOut(Easing.ease),
+          useNativeDriver: true,
+        }),
+        Animated.timing(glowOpacity, {
+          toValue: 0.3,
+          duration: 1800,
+          easing: Easing.inOut(Easing.ease),
+          useNativeDriver: true,
+        }),
+      ]),
     ).start()
 
     Animated.loop(
@@ -93,22 +103,7 @@ const OnboardingScreen = () => {
         ]),
       ]),
     ).start()
-  }, [contentOpacity, contentTranslateY, ctaScale, heroOpacity, heroTranslateY])
-
-  const scooterTranslateX = scooterOrbit.interpolate({
-    inputRange: [0, 1],
-    outputRange: [-400, 400],
-  })
-
-  const scooterTranslateY = scooterOrbit.interpolate({
-    inputRange: [0, 0.25, 0.5, 0.75, 1],
-    outputRange: [0, -12, 0, -12, 0],
-  })
-
-  const scooterRotate = scooterOrbit.interpolate({
-    inputRange: [0, 0.25, 0.5, 0.75, 1],
-    outputRange: ['0deg', '-5deg', '0deg', '5deg', '0deg'],
-  })
+  }, [contentOpacity, contentTranslateY, ctaScale, glowOpacity, heroOpacity, heroTranslateY])
 
   const arrowTranslateX = arrowShift.interpolate({
     inputRange: [0, 1],
@@ -116,69 +111,53 @@ const OnboardingScreen = () => {
   })
 
   return (
-    <View style={styles.container}>
+    <SafeScreen style={styles.container}>
+      <Animated.View
+        style={[
+          styles.hero,
+          {
+            opacity: heroOpacity,
+            transform: [{ translateY: heroTranslateY }],
+          },
+        ]}
+      >
+        <Animated.View style={[styles.glow, { opacity: glowOpacity }]} />
+        <AppLogo size={180} />
+      </Animated.View>
+
+      <View style={styles.contentWrapper}>
         <Animated.View
           style={[
-            styles.hero,
+            styles.copyBlock,
             {
-              opacity: heroOpacity,
-              transform: [{ translateY: heroTranslateY }],
+              opacity: contentOpacity,
+              transform: [{ translateY: contentTranslateY }],
             },
           ]}
         >
-          <Animated.View
-            style={{
-              transform: [
-                { translateX: scooterTranslateX },
-                { translateY: scooterTranslateY },
-                { rotate: scooterRotate },
-              ],
-            }}
-          >
-            <Svg width={180} height={180} viewBox="0 0 24 24" fill="none">
-              <Path fill="none" d="M0 0h24v24H0z" />
-              <Path
-                fill={colors.brand}
-                d="M16 1c.552 0 1 .448 1 1v.999l5 .001v6l-2.02-.001 2.767 7.596c.163.437.253.91.253 1.404A4 4 0 0119 22c-1.863 0-3.429-1.274-3.874-2.998l-4.252-.001A4 4 0 017 22a4 4 0 01-3.925-3.227A1.2 1.2 0 012 17v-5h9c0 .513.386.936.883.993L12 13h2c.513 0 .936-.386.993-.883L15 12V3h-3V1h4zM7 16a2 2 0 100 4 2 2 0 000-4zm12 0a2 2 0 100 4 2 2 0 000-4zM10 3a1 1 0 011 1v7H2V4a1 1 0 011-1h7zm10 2h-3v2h3V5zM9 5H4v1h5V5z"
-              />
-            </Svg>
-          </Animated.View>
+          <Text style={styles.brand}>{APP_NAME}</Text>
+          <Text style={styles.title}>{APP_TAGLINE}</Text>
+          <Text style={styles.subtitle}>{APP_DESCRIPTION}</Text>
         </Animated.View>
 
-        <View style={styles.contentWrapper}>
-          <Animated.View
-            style={[
-              styles.copyBlock,
-              {
-                opacity: contentOpacity,
-                transform: [{ translateY: contentTranslateY }],
-              },
-            ]}
+        <Animated.View style={{ transform: [{ scale: ctaScale }] }}>
+          <Pressable
+            onPress={() => router.push('/phone-verification')}
+            style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
           >
-            <Text style={styles.title}>Delicious food, delivered fast</Text>
-            <Text style={styles.subtitle}>
-              Sign in with your phone to start ordering from nearby restaurants.
-            </Text>
-          </Animated.View>
-
-          <Animated.View style={{ transform: [{ scale: ctaScale }] }}>
-            <Pressable
-              onPress={() => router.push('/phone-verification')}
-              style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
+            <Text style={styles.buttonText}>Get started</Text>
+            <Animated.Text
+              style={[
+                styles.arrow,
+                { opacity: arrowFade, transform: [{ translateX: arrowTranslateX }] },
+              ]}
             >
-              <Text style={styles.buttonText}>Get started</Text>
-              <Animated.Text
-                style={[
-                  styles.arrow,
-                  { opacity: arrowFade, transform: [{ translateX: arrowTranslateX }] },
-                ]}
-              >
-                →
-              </Animated.Text>
-            </Pressable>
-          </Animated.View>
-        </View>
-    </View>
+              →
+            </Animated.Text>
+          </Pressable>
+        </Animated.View>
+      </View>
+    </SafeScreen>
   )
 }
 
@@ -189,32 +168,45 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.background,
     paddingHorizontal: 24,
-    paddingBottom: 24,
     justifyContent: 'space-between',
   },
   hero: {
     flex: 1,
-    marginTop: 24,
-    marginBottom: 24,
+    marginTop: 8,
+    marginBottom: 16,
     alignItems: 'center',
     justifyContent: 'center',
-    overflow: 'hidden',
+  },
+  glow: {
+    position: 'absolute',
+    width: 220,
+    height: 220,
+    borderRadius: 110,
+    backgroundColor: colors.brand,
   },
   contentWrapper: {
     flex: 1,
     justifyContent: 'center',
-    paddingBottom: 40,
   },
   copyBlock: {
     gap: 10,
-    marginBottom: 20,
+    marginBottom: 24,
+  },
+  brand: {
+    color: colors.brand,
+    fontSize: 14,
+    fontWeight: '700',
+    letterSpacing: 2,
+    textTransform: 'uppercase',
+    textAlign: 'center',
   },
   title: {
     color: colors.foreground,
-    fontSize: 36,
+    fontSize: 34,
     fontWeight: '800',
-    lineHeight: 42,
+    lineHeight: 40,
     textAlign: 'center',
+    letterSpacing: -0.5,
   },
   subtitle: {
     color: colors.foregroundMuted,
@@ -232,13 +224,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: colors.brand,
-    shadowOpacity: 0.4,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 6 },
-    elevation: 6,
+    shadowOpacity: 0.45,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 8,
   },
   buttonPressed: {
     backgroundColor: colors.brandLight,
+    transform: [{ scale: 0.98 }],
   },
   buttonText: {
     color: colors.buttonText,

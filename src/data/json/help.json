@@ -1,29 +1,29 @@
 [
   {
     "id": "help-1",
-    "question": "How do I track my order?",
-    "answer": "Open the Orders tab and tap an active order to view its status.",
+    "question": "How do I track my chai order?",
+    "answer": "Open the Orders tab and tap an active order to see when your chai is being prepared and out for delivery.",
     "deepLink": {
       "path": "/orders",
-      "url": "fooddeliveryappui://orders"
+      "url": "foodapp://orders"
     }
   },
   {
     "id": "help-2",
-    "question": "How do I find restaurants?",
-    "answer": "Browse Home or use Search to filter by name, cuisine, or tags.",
+    "question": "How do I find tapris near me?",
+    "answer": "Browse Home for nearby chai spots, or use Search to filter by masala chai, kulhad, snacks, and more.",
     "deepLink": {
       "path": "/search",
-      "url": "fooddeliveryappui://search"
+      "url": "foodapp://search"
     }
   },
   {
     "id": "help-3",
-    "question": "How do I update settings?",
-    "answer": "Go to Profile and open Settings from the menu.",
+    "question": "Can I reorder my favourite chai?",
+    "answer": "Go to Orders, tap a past delivery, and hit reorder to get the same chai and snacks again.",
     "deepLink": {
-      "path": "/profile/settings",
-      "url": "fooddeliveryappui://profile/settings"
+      "path": "/orders",
+      "url": "foodapp://orders"
     }
   }
 ]

@@ -1,5 +1,5 @@
-import { useRouter, type Href } from 'expo-router'
-import { ROUTES } from '@/constants'
+import { useRouter } from 'expo-router'
+import { resetToMainApp } from '@/lib/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   ActivityIndicator,
@@ -14,7 +14,9 @@ import {
   TextInput,
   View,
 } from 'react-native'
-import { setUserVerified } from '../../storage/auth'
+import { setUserPhone, setUserVerified } from '../../storage/auth'
+import { AppLogo } from '@/components/ui/AppLogo'
+import { SafeScreen } from '@/components/ui/SafeScreen'
 import { colors } from '../../theme/colors'
 
 const generateDigits = (length: number) => {
@@ -131,9 +133,10 @@ const PhoneVerificationScreen = () => {
       if (otpInput === generatedOtp) {
         setStatusText('Verification complete. You are all set.')
         setStatusType('success')
+        await setUserPhone(phoneNumber)
         await setUserVerified()
         setTimeout(() => {
-          router.replace(ROUTES.home as Href)
+          resetToMainApp()
         }, 1000)
       } else {
         setStatusText('Incorrect OTP. Try again.')
@@ -144,10 +147,11 @@ const PhoneVerificationScreen = () => {
   }
 
   return (
-    <KeyboardAvoidingView
-      style={styles.screen}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-    >
+    <SafeScreen style={styles.screen}>
+      <KeyboardAvoidingView
+        style={styles.flex}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
@@ -155,7 +159,7 @@ const PhoneVerificationScreen = () => {
       >
         <View style={styles.header}>
           <Pressable onPress={() => router.back()} style={styles.backButton}>
-            <Text style={styles.backText}>Back</Text>
+            <Text style={styles.backText}>← Back</Text>
           </Pressable>
         </View>
 
@@ -168,9 +172,12 @@ const PhoneVerificationScreen = () => {
             },
           ]}
         >
+          <View style={styles.logoWrap}>
+            <AppLogo size={72} />
+          </View>
           <Text style={styles.title}>Phone verification</Text>
           <Text style={styles.subtitle}>
-            Add your mobile number and verify with OTP to continue.
+            Verify your mobile number to start ordering chai from nearby tapris.
           </Text>
 
         <View style={styles.card}>
@@ -254,7 +261,8 @@ const PhoneVerificationScreen = () => {
         )}
         </Animated.View>
       </ScrollView>
-    </KeyboardAvoidingView>
+      </KeyboardAvoidingView>
+    </SafeScreen>
   )
 }
 
@@ -265,6 +273,9 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.background,
   },
+  flex: {
+    flex: 1,
+  },
   scrollContent: {
     paddingHorizontal: 20,
     paddingVertical: 16,
@@ -272,7 +283,11 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
   header: {
-    marginBottom: 16,
+    marginBottom: 8,
+  },
+  logoWrap: {
+    alignItems: 'center',
+    marginBottom: 4,
   },
   backButton: {
     alignSelf: 'flex-start',

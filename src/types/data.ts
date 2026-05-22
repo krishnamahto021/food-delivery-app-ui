@@ -11,6 +11,7 @@ export type Category = {
 
 export type Restaurant = {
   id: string
+  routeId: string
   slug: string
   name: string
   cuisine: string
@@ -18,6 +19,8 @@ export type Restaurant = {
   rating: number
   deliveryMinutes: number
   deliveryFee: number
+  price: number
+  specialty: string
   tags: string[]
   image: string
   deepLink: DeepLink

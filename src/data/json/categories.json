@@ -1,7 +1,8 @@
 [
   { "id": "cat-all", "label": "All", "slug": "all" },
-  { "id": "cat-pizza", "label": "Pizza", "slug": "pizza" },
-  { "id": "cat-burger", "label": "Burgers", "slug": "burger" },
-  { "id": "cat-asian", "label": "Asian", "slug": "asian" },
-  { "id": "cat-dessert", "label": "Desserts", "slug": "dessert" }
+  { "id": "cat-chai", "label": "Chai", "slug": "chai" },
+  { "id": "cat-snacks", "label": "Snacks", "slug": "snacks" },
+  { "id": "cat-breakfast", "label": "Breakfast", "slug": "breakfast" },
+  { "id": "cat-sweets", "label": "Sweets", "slug": "sweets" },
+  { "id": "cat-meals", "label": "Meals", "slug": "meals" }
 ]

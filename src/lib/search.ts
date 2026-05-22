@@ -21,6 +21,7 @@ export function searchRestaurants(
     const haystack = [
       restaurant.name,
       restaurant.cuisine,
+      restaurant.specialty,
       restaurant.categorySlug,
       ...restaurant.tags,
     ]

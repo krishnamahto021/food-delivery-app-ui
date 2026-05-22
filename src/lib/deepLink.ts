@@ -1,6 +1,8 @@
 import { DEEP_LINK_HREF_MAP, ROUTES } from '@/constants'
 import type { DeepLink } from '@/types/data'
 import type { Href } from 'expo-router'
+import { getRestaurantByRouteId } from '@/lib/data'
+import { restaurantDetailHref } from '@/lib/restaurantNavigation'
 
 /** Maps JSON deep-link paths to Expo Router hrefs. */
 export function deepLinkToHref(deepLink: DeepLink): Href {
@@ -9,12 +11,20 @@ export function deepLinkToHref(deepLink: DeepLink): Href {
 
   const restaurantMatch = deepLink.path.match(/^\/restaurant\/(.+)$/)
   if (restaurantMatch) {
-    return ROUTES.restaurant(restaurantMatch[1]) as Href
+    const restaurant = getRestaurantByRouteId(restaurantMatch[1])
+    if (restaurant) {
+      return restaurantDetailHref(
+        restaurant.routeId,
+        restaurant.name,
+        restaurant.price,
+      )
+    }
+    return ROUTES.deepLinkRestaurant(restaurantMatch[1]) as Href
   }
 
   const orderMatch = deepLink.path.match(/^\/orders\/(.+)$/)
   if (orderMatch) {
-    return ROUTES.orders
+    return ROUTES.orders as Href
   }
 
   return ROUTES.home as Href

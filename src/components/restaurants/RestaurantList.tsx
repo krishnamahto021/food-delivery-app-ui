@@ -1,4 +1,5 @@
 import { FlatList, StyleSheet, Text, View } from 'react-native'
+import { EMPTY_VENUES } from '@/constants'
 import type { Restaurant } from '@/types/data'
 import { colors } from '@/theme/colors'
 import { RestaurantCard } from './RestaurantCard'
@@ -20,7 +21,7 @@ export function RestaurantList({
       ListHeaderComponent={ListHeaderComponent ?? undefined}
       ListEmptyComponent={
         <View style={styles.empty}>
-          <Text style={styles.emptyText}>No restaurants found</Text>
+          <Text style={styles.emptyText}>{EMPTY_VENUES}</Text>
         </View>
       }
       contentContainerStyle={styles.list}

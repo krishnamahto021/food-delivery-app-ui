@@ -1,12 +1,12 @@
 [
   {
     "id": "ord-1",
-    "restaurantId": "rest-2",
-    "restaurantName": "Slice Heaven",
+    "restaurantId": "rest-1",
+    "restaurantName": "Chai Junction",
     "status": "delivered",
-    "total": 499,
-    "itemCount": 1,
-    "placedAt": "2026-05-20T18:30:00Z",
+    "total": 89,
+    "itemCount": 2,
+    "placedAt": "2026-05-20T07:30:00Z",
     "deepLink": {
       "path": "/orders/ord-1",
       "url": "fooddeliveryappui://orders/ord-1"
@@ -14,12 +14,12 @@
   },
   {
     "id": "ord-2",
-    "restaurantId": "rest-3",
-    "restaurantName": "Burger Barn",
+    "restaurantId": "rest-4",
+    "restaurantName": "Swaad Snacks",
     "status": "in_progress",
-    "total": 349,
+    "total": 149,
     "itemCount": 3,
-    "placedAt": "2026-05-21T12:15:00Z",
+    "placedAt": "2026-05-21T05:15:00Z",
     "deepLink": {
       "path": "/orders/ord-2",
       "url": "fooddeliveryappui://orders/ord-2"
@@ -27,12 +27,12 @@
   },
   {
     "id": "ord-3",
-    "restaurantId": "rest-4",
-    "restaurantName": "Tokyo Bowl",
+    "restaurantId": "rest-3",
+    "restaurantName": "Irani Café House",
     "status": "cancelled",
-    "total": 799,
-    "itemCount": 4,
-    "placedAt": "2026-05-18T20:00:00Z",
+    "total": 199,
+    "itemCount": 2,
+    "placedAt": "2026-05-18T09:00:00Z",
     "deepLink": {
       "path": "/orders/ord-3",
       "url": "fooddeliveryappui://orders/ord-3"

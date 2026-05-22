@@ -1,10 +1,10 @@
 {
   "id": "user-1",
-  "name": "Guest User",
-  "phone": "+1 555 0100",
-  "email": "guest@example.com",
+  "name": "Priya Sharma",
+  "phone": "+91 9876543210",
+  "email": "priya.sharma@example.com",
   "deepLink": {
     "path": "/profile",
-    "url": "fooddeliveryappui://profile"
+    "url": "foodapp://profile"
   }
 }

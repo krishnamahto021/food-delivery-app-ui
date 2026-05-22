@@ -1,27 +1,33 @@
 import { StyleSheet, Text, View } from 'react-native'
+import { SafeScreen } from '@/components/ui/SafeScreen'
 import { ScreenHeader } from '@/components/ui/ScreenHeader'
 import { colors } from '@/theme/colors'
 
 export default function SettingsScreen() {
   return (
-    <View style={styles.container}>
-      <ScreenHeader
-        title="Settings"
-        subtitle="Notifications, language, and account preferences"
-      />
-      <View style={styles.card}>
-        <Text style={styles.row}>Push notifications</Text>
-        <Text style={styles.row}>Language</Text>
-        <Text style={styles.row}>Privacy</Text>
+    <SafeScreen edges={['left', 'right']} style={styles.safe}>
+      <View style={styles.container}>
+        <ScreenHeader
+          title="Settings"
+          subtitle="Chai preferences and account options"
+        />
+        <View style={styles.card}>
+          <Text style={styles.row}>Chai strength: Kadak</Text>
+          <Text style={styles.row}>Milk preference: Full cream</Text>
+          <Text style={styles.row}>Language: English / Hindi</Text>
+          <Text style={styles.row}>Order updates via SMS</Text>
+        </View>
       </View>
-    </View>
+    </SafeScreen>
   )
 }
 
 const styles = StyleSheet.create({
+  safe: {
+    backgroundColor: colors.background,
+  },
   container: {
     flex: 1,
-    backgroundColor: colors.background,
     padding: 16,
   },
   card: {

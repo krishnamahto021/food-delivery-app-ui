@@ -1,16 +1,10 @@
 import { Stack } from 'expo-router'
-import { colors } from '@/theme/colors'
+import { stackScreenDefaults } from '@/navigation/transitions'
 
 export default function UserLayout() {
   return (
-    <Stack
-      screenOptions={{
-        headerShown: false,
-        contentStyle: { backgroundColor: colors.background },
-      }}
-    >
-      <Stack.Screen name="(main)" />
-      <Stack.Screen name="restaurant" />
+    <Stack screenOptions={stackScreenDefaults}>
+      <Stack.Screen name="(main)" options={{ animation: 'fade', animationDuration: 280 }} />
     </Stack>
   )
 }

@@ -1,4 +1,4 @@
-export const APP_SCHEME = 'fooddeliveryappui' as const
+export const APP_SCHEME = 'foodapp' as const
 
 export const DEEP_LINK_PATHS = {
   home: '/',
@@ -7,7 +7,8 @@ export const DEEP_LINK_PATHS = {
   profile: '/profile',
   profileSettings: '/profile/settings',
   profileHelp: '/profile/help',
-  restaurant: (slug: string) => `/restaurant/${slug}`,
+  profileMyOrders: '/profile/my-orders',
+  restaurant: (id: string) => `/restaurant/${id}`,
   order: (id: string) => `/orders/${id}`,
 } as const
 
