@@ -1,0 +1,7 @@
+[
+  { "id": "cat-all", "label": "All", "slug": "all" },
+  { "id": "cat-pizza", "label": "Pizza", "slug": "pizza" },
+  { "id": "cat-burger", "label": "Burgers", "slug": "burger" },
+  { "id": "cat-asian", "label": "Asian", "slug": "asian" },
+  { "id": "cat-dessert", "label": "Desserts", "slug": "dessert" }
+]

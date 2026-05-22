@@ -1,4 +1,5 @@
-import { useRouter } from 'expo-router'
+import { useRouter, type Href } from 'expo-router'
+import { ROUTES } from '@/constants'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   ActivityIndicator,
@@ -132,7 +133,7 @@ const PhoneVerificationScreen = () => {
         setStatusType('success')
         await setUserVerified()
         setTimeout(() => {
-          router.replace('/(tabs)/(user)')
+          router.replace(ROUTES.home as Href)
         }, 1000)
       } else {
         setStatusText('Incorrect OTP. Try again.')

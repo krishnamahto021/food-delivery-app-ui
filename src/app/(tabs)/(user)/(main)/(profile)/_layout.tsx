@@ -1,9 +1,9 @@
 import FontAwesome from '@expo/vector-icons/FontAwesome'
 import { Drawer } from 'expo-router/drawer'
 import type { ColorValue } from 'react-native'
-import { colors } from '../../../../theme/colors'
+import { colors } from '@/theme/colors'
 
-type DrawerIconName = 'user'
+type DrawerIconName = 'user' | 'cog' | 'question-circle'
 
 function DrawerIcon({
   name,
@@ -46,6 +46,26 @@ export default function ProfileDrawerLayout() {
           drawerLabel: 'Profile',
           drawerIcon: ({ color, size }) => (
             <DrawerIcon name="user" color={color} size={size} />
+          ),
+        }}
+      />
+      <Drawer.Screen
+        name="Settings"
+        options={{
+          title: 'Settings',
+          drawerLabel: 'Settings',
+          drawerIcon: ({ color, size }) => (
+            <DrawerIcon name="cog" color={color} size={size} />
+          ),
+        }}
+      />
+      <Drawer.Screen
+        name="Help"
+        options={{
+          title: 'Help',
+          drawerLabel: 'Help',
+          drawerIcon: ({ color, size }) => (
+            <DrawerIcon name="question-circle" color={color} size={size} />
           ),
         }}
       />

@@ -1,0 +1,10 @@
+{
+  "id": "user-1",
+  "name": "Guest User",
+  "phone": "+1 555 0100",
+  "email": "guest@example.com",
+  "deepLink": {
+    "path": "/profile",
+    "url": "fooddeliveryappui://profile"
+  }
+}

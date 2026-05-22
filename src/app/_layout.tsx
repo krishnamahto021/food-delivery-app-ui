@@ -1,4 +1,4 @@
-import { Stack, useRouter, useSegments } from 'expo-router'
+import { Stack, useRouter, useSegments, type Href } from 'expo-router'
 import { useEffect, useState } from 'react'
 import { ActivityIndicator, StyleSheet, View } from 'react-native'
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -35,7 +35,7 @@ function RootNavigator() {
     }
 
     if (isVerified && !inTabs) {
-      router.replace('/(tabs)/(user)')
+      router.replace('/(tabs)/(user)/(main)/' as Href)
     }
   }, [isReady, isVerified, router, segments])
 

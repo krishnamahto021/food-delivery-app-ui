@@ -1,0 +1,29 @@
+[
+  {
+    "id": "help-1",
+    "question": "How do I track my order?",
+    "answer": "Open the Orders tab and tap an active order to view its status.",
+    "deepLink": {
+      "path": "/orders",
+      "url": "fooddeliveryappui://orders"
+    }
+  },
+  {
+    "id": "help-2",
+    "question": "How do I find restaurants?",
+    "answer": "Browse Home or use Search to filter by name, cuisine, or tags.",
+    "deepLink": {
+      "path": "/search",
+      "url": "fooddeliveryappui://search"
+    }
+  },
+  {
+    "id": "help-3",
+    "question": "How do I update settings?",
+    "answer": "Go to Profile and open Settings from the menu.",
+    "deepLink": {
+      "path": "/profile/settings",
+      "url": "fooddeliveryappui://profile/settings"
+    }
+  }
+]
