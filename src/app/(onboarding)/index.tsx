@@ -2,7 +2,6 @@ import { useRouter } from 'expo-router'
 import { useEffect, useRef } from 'react'
 import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { colors } from '../../theme/colors'
 
 const OnboardingScreen = () => {
@@ -117,8 +116,7 @@ const OnboardingScreen = () => {
   })
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <View style={styles.container}>
+    <View style={styles.container}>
         <Animated.View
           style={[
             styles.hero,
@@ -180,20 +178,16 @@ const OnboardingScreen = () => {
             </Pressable>
           </Animated.View>
         </View>
-      </View>
-    </SafeAreaView>
+    </View>
   )
 }
 
 export default OnboardingScreen
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: colors.background,
-  },
   container: {
     flex: 1,
+    backgroundColor: colors.background,
     paddingHorizontal: 24,
     paddingBottom: 24,
     justifyContent: 'space-between',
