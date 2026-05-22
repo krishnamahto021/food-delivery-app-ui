@@ -132,7 +132,7 @@ const PhoneVerificationScreen = () => {
         setStatusType('success')
         await setUserVerified()
         setTimeout(() => {
-          router.replace('/home')
+          router.replace('/(tabs)/(user)')
         }, 1000)
       } else {
         setStatusText('Incorrect OTP. Try again.')
