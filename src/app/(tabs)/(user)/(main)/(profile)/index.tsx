@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native'
+import { LogoutButton } from '@/components/profile/LogoutButton'
 import { ScreenHeader } from '@/components/ui/ScreenHeader'
 import { userProfile } from '@/data'
 import { colors } from '@/theme/colors'
@@ -18,6 +19,7 @@ export default function ProfileScreen() {
         <Text style={styles.label}>Email</Text>
         <Text style={styles.value}>{userProfile.email}</Text>
       </View>
+      <LogoutButton />
     </View>
   )
 }

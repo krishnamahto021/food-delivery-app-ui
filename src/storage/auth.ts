@@ -10,3 +10,7 @@ export async function getIsVerified() {
   const value = await AsyncStorage.getItem(VERIFIED_KEY)
   return value === 'true'
 }
+
+export async function clearLocalStorage() {
+  await AsyncStorage.clear()
+}

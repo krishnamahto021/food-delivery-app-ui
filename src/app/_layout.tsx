@@ -25,6 +25,11 @@ function RootNavigator() {
 
   useEffect(() => {
     if (!isReady) return
+    getIsVerified().then(setIsVerified)
+  }, [isReady, segments])
+
+  useEffect(() => {
+    if (!isReady) return
 
     const inOnboarding = segments[0] === '(onboarding)'
     const inTabs = segments[0] === '(tabs)'

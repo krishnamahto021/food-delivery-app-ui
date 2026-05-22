@@ -1,6 +1,7 @@
 import FontAwesome from '@expo/vector-icons/FontAwesome'
 import { Drawer } from 'expo-router/drawer'
 import type { ColorValue } from 'react-native'
+import { ProfileDrawerContent } from '@/components/profile/ProfileDrawerContent'
 import { colors } from '@/theme/colors'
 
 type DrawerIconName = 'user' | 'cog' | 'question-circle'
@@ -20,6 +21,12 @@ function DrawerIcon({
 export default function ProfileDrawerLayout() {
   return (
     <Drawer
+      drawerContent={(props) => (
+        <ProfileDrawerContent
+          navigation={props.navigation}
+          state={props.state}
+        />
+      )}
       screenOptions={{
         headerShown: true,
         headerStyle: { backgroundColor: colors.surface },
